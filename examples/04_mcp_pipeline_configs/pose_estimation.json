@@ -1,12 +1,12 @@
 {
   "pipeline_name": "pose_estimation_and_tracking",
-  "description": "Detect people, estimate human pose keypoints, and render skeleton overlays.",
+  "description": "Detect people, estimate human pose keypoints using a permissive-license ONNX model, and render skeleton overlays.",
   "steps": [
     {
       "id": "s1_pose",
       "method": "detect.pose_detect_onnx",
       "params": {
-        "model_id": "rtmpose_m_coco",
+        "model_id": "mediapipe_pose_33kpt",
         "score_threshold": 0.4,
         "execution_provider": "cuda_with_cpu_fallback"
       }

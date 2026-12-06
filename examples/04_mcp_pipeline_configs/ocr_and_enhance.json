@@ -22,7 +22,7 @@
       "id": "s3_text_detect",
       "method": "detect.text_detect_onnx",
       "params": {
-        "model_id": "ppocr_v4_det",
+        "model_id": "ppocrv3_det_opencv_zoo",
         "execution_provider": "cuda_with_cpu_fallback"
       }
     },
@@ -30,7 +30,7 @@
       "id": "s4_text_recognize",
       "method": "recognize.text_recognize_onnx",
       "params": {
-        "model_id": "ppocr_v4_rec"
+        "model_id": "paddleocr_en_v4_rec_mobile"
       }
     }
   ]

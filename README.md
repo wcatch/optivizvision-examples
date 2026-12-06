@@ -1,42 +1,44 @@
-# OptivizVision Examples & Commercial-Safe ONNX CV Catalog
+# OptivizVision Examples & Permissive-License ONNX CV Catalog
 
-Curated, **license-clean commercial ONNX computer vision models** (zero GPL/AGPL weights), runnable multi-stage Python CV examples, and MCP pipeline templates from **[OPTIVIZDATA Inc.](https://optivizdata.com)**.
+Curated **permissive-license ONNX computer vision model reference** (Apache-2.0, MIT, and BSD-3-Clause declared upstream), runnable multi-stage Python CV examples, and MCP pipeline templates from **[OPTIVIZDATA Inc.](https://optivizdata.com)**.
 
 - **Try OptivizVision Online (No Setup):** https://cv.optivizdata.com/app
 - **Product Overview & Deployment:** https://optivizdata.com/cv-solution
 - **Industrial Case Study (10,388-Part Local CPU Weld Inspection):** https://optivizdata.com/case-studies/weld-inspection
 
+> **Important License & Legal Disclaimer:** This repository's scripts, templates, and catalog metadata are licensed under Apache-2.0. **OPTIVIZDATA Inc. does not host or redistribute third-party model weights.** The licenses listed in `catalog/` reflect the upstream license declared by each publisher at the time of cataloging and are provided **for informational reference only -- not legal advice and not a warranty of commercial suitability**. Before commercial or production use, you must independently verify upstream repository licenses, model weight licenses, and underlying training-dataset terms (such as COCO or ImageNet terms) with qualified legal counsel.
+
 ---
 
 ## Why This Repository Exists
 
-Teams shipping commercial computer vision systems hit three recurring roadblocks:
+Teams building computer vision systems hit three recurring engineering roadblocks:
 
-1. **Licensing traps:** Many popular CV repositories ship under AGPL/GPL or non-commercial model weights, creating legal friction for closed-source on-premise products.
-2. **Hardware execution surprises:** An ONNX model that looks fine in a paper can fail silently on DirectML or run too slowly on edge CPUs.
+1. **Upstream license visibility:** Many popular CV repositories carry copyleft (AGPL/GPL) or non-commercial weight terms that teams only notice late in evaluation. Starting from permissive-license upstream models reduces avoidable rework.
+2. **Hardware execution surprises:** An ONNX model that looks strong in benchmarks can silently diverge on DirectML or miss latency budgets on CPU-only industrial PCs.
 3. **Single-model tunnel vision:** Real production accuracy usually requires chaining preprocessing (CLAHE, dehazing, alignment), classical geometry, and neural inference -- then measuring latency on your actual samples.
-
-This repository shares our public, Apache-2.0 reference catalog and standalone educational scripts so CV engineers can start from verified, commercial-safe building blocks.
 
 ---
 
-## License-Clean Commercial ONNX Model Catalog
+## Curated Permissive-License ONNX Model Catalog
 
-We maintain a verified catalog of **62 permissive-license ONNX models across 21 task families** (Apache-2.0, MIT, BSD, MPL-2.0 only -- **no GPL, AGPL, or CC-BY-NC weights**):
+We maintain an audited public reference of **35 ONNX models across 10 task families** whose upstream publishers declare **Apache-2.0, MIT, or BSD-3-Clause** licenses:
 
-- Full Markdown catalog with direct download links and CPU/CUDA/DirectML notes: [`catalog/COMMERCIAL_ONNX_CATALOG.md`](./catalog/COMMERCIAL_ONNX_CATALOG.md)
-- Machine-readable JSON catalog (including SHA-256 hashes and limitations): [`catalog/catalog.json`](./catalog/catalog.json)
+- Full Markdown reference with direct upstream download links and CPU/CUDA/DirectML notes: [`catalog/PERMISSIVE_ONNX_CATALOG.md`](./catalog/PERMISSIVE_ONNX_CATALOG.md)
+- Machine-readable JSON catalog (including SHA-256 hashes, declared upstream licenses, and limitations): [`catalog/catalog.json`](./catalog/catalog.json)
 
-### Highlights by Task Family
+### Overview by Task Family
 
-| Task Family | Verified Permissive Models | Example Families |
+| Task Family | Models | Example Upstream Families |
 | :--- | ---: | :--- |
-| Object Detection | 17 | D-FINE (Apache-2.0), RT-DETR, YOLOX, NanoDet-Plus |
-| Pose Estimation | 9 | RTMPose, ViTPose-ONNX |
-| Image Classification | 7 | ConvNeXt, MobileNetV3, Swin, EVA |
-| Semantic & Promptable Segmentation | 8 | SegFormer, DeepLabV3, SAM-family ONNX |
-| OCR (Text Detection & Recognition) | 5 | PP-OCRv4, DBNet, CRNN / SVTR |
-| Open-Vocab, Depth, Enhancement, Tracking & More | 16 | Depth Anything / MiDaS, ReID, Super-Resolution, Low-Light |
+| Object Detection | 13 | D-FINE, RT-DETR / RT-DETRv2, YOLOX, NanoDet-Plus, DETR, Faster R-CNN, MediaPipe |
+| Classification & Vision-Language | 7 | MobileNetV2/V3, PP-ResNet50, Swin-Tiny, CLIP, SigLIP 2, Florence-2 |
+| Segmentation (Promptable, Instance, Semantic) | 4 | SAM ViT-B, EfficientSAM-Ti, Mask R-CNN, PP-HumanSeg |
+| OCR (Text Detection & Recognition) | 3 | PP-OCRv3 Det (OpenCV Zoo), CRNN-EN, PP-OCRv4 Mobile Rec |
+| Open-Vocabulary Detection | 2 | Grounding DINO Tiny, OWLv2 |
+| Pose Estimation | 2 | MediaPipe Pose (33-kpt), MediaPipe Hand (21-kpt) |
+| Face & License Plate Detection | 2 | YuNet (OpenCV Zoo) |
+| Depth Estimation | 2 | Depth Anything V2 Small (Small variant only; Base/Large are CC-BY-NC-4.0), MiDaS Small |
 
 ---
 
@@ -85,6 +87,7 @@ Want to test multiple vision workflows on your own images before writing integra
 
 ---
 
-## License
+## License & Attribution
 
-This repository (scripts, templates, and catalog metadata) is licensed under the **Apache License 2.0**. See [`LICENSE`](./LICENSE). Individual third-party ONNX model weights linked in `catalog/` remain subject to their respective upstream permissive licenses (listed per model in `catalog/catalog.json`).
+- **This repository** (scripts, templates, and catalog metadata) is licensed under the **Apache License 2.0**. See [`LICENSE`](./LICENSE).
+- **Third-party ONNX models** linked in `catalog/` are not hosted or redistributed by OPTIVIZDATA Inc. and remain subject to their respective upstream code, weight, and training-dataset licenses. Nothing in this repository constitutes legal advice.
