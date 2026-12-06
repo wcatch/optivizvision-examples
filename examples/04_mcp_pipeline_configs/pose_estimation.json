@@ -1,0 +1,23 @@
+{
+  "pipeline_name": "pose_estimation_and_tracking",
+  "description": "Detect people, estimate human pose keypoints, and render skeleton overlays.",
+  "steps": [
+    {
+      "id": "s1_pose",
+      "method": "detect.pose_detect_onnx",
+      "params": {
+        "model_id": "rtmpose_m_coco",
+        "score_threshold": 0.4,
+        "execution_provider": "cuda_with_cpu_fallback"
+      }
+    },
+    {
+      "id": "s2_render",
+      "method": "utility.annotate_and_render",
+      "params": {
+        "draw_keypoints": true,
+        "draw_skeleton": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "pipeline_name": "object_counting_permissive",
+  "description": "Detect and count target objects using an Apache-2.0 ONNX detector with NMS and rendered annotations.",
+  "steps": [
+    {
+      "id": "s1_detect",
+      "method": "detect.object_detect_onnx",
+      "params": {
+        "model_id": "dfine_s_coco",
+        "score_threshold": 0.45,
+        "execution_provider": "cuda_with_cpu_fallback"
+      }
+    },
+    {
+      "id": "s2_nms",
+      "method": "postprocess.nms",
+      "params": {
+        "iou_threshold": 0.5
+      }
+    },
+    {
+      "id": "s3_count",
+      "method": "postprocess.count_objects",
+      "params": {
+        "group_by_class": true
+      }
+    },
+    {
+      "id": "s4_render",
+      "method": "utility.annotate_and_render",
+      "params": {
+        "draw_boxes": true,
+        "draw_counts": true
+      }
+    }
+  ]
+}

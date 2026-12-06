@@ -1,0 +1,1964 @@
+{
+  "schema_version": "1.0",
+  "source": "OPTIVIZDATA Inc. (https://optivizdata.com/cv-solution)",
+  "policy": "Permissive commercial-safe ONNX models only (Apache-2.0, MIT, BSD, MPL-2.0). Zero GPL/AGPL or CC-BY-NC weights.",
+  "total_verified_models": 62,
+  "task_family_count": 21,
+  "models": [
+    {
+      "id": "patchcore_wrn50_synthetic_starter",
+      "task": "anomaly_detection",
+      "family": "PatchCore",
+      "year": 2026,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 256,
+      "weights_url": "https://github.com/OPTIVIZDATA/optiviz-model-weights/releases/download/v2.0.0-models/patchcore_wrn50_synthetic_starter.onnx",
+      "weights_sha256": "857ad25997391ca9ced104d37f6cd2e4eec91f17aa7f8b4884c6fd11ffc2641d",
+      "weights_size_mb": 133.2,
+      "expected_metrics": {},
+      "recommended_for": [
+        "Industrial defect / surface-anomaly screening on a stable inspection line (PatchCore needs a customer-specific 'normal' reference set)"
+      ],
+      "not_recommended_for": [
+        "When 'normal' has high natural variation -- PatchCore's memory bank gets noisy",
+        "Multi-class defect categorisation (use a classifier downstream of detection)"
+      ],
+      "limitations": [
+        "Production deployment requires the operator to rebuild PatchCore's memory bank against the customer's 'normal' images -- the shipped weights are a SYNTHETIC-TEXTURE starter that proves the engine contract, not an industrial benchmark",
+        "Anomaly scores are domain-specific: the starter separates defects on its own texture family; expect no transfer to other surfaces without a re-fit"
+      ],
+      "compose_with_methods": [
+        "postprocess.nms",
+        "utility.annotate_and_render",
+        "utility.apply_colormap"
+      ]
+    },
+    {
+      "id": "efficientnetv2_s_imagenet",
+      "task": "classification",
+      "family": "EfficientNet",
+      "year": 2021,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://huggingface.co/onnx-community/mobilenetv4_conv_small.e2400_r224_in1k/resolve/main/onnx/model.onnx",
+      "weights_sha256": "ca5b8dbf490f54e83c5d72f787821565447ea94347935f6b834cf0a4af0e8d37",
+      "weights_size_mb": null,
+      "expected_metrics": {
+        "imagenet_top1": 83.9
+      },
+      "recommended_for": [
+        "High-accuracy classification with a still-modest compute budget; a strong CNN baseline"
+      ],
+      "not_recommended_for": [
+        "Edge/real-time (use mobilenetv2_imagenet)"
+      ],
+      "limitations": [
+        "384px input -- slower than 224px classifiers",
+        "ImageNet-1k label space"
+      ],
+      "compose_with_methods": [
+        "classify.image_classify_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "mobilenetv2_food101",
+      "task": "classification",
+      "family": "MobileNetV2",
+      "year": 2021,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://huggingface.co/AlexKoff88/mobilenet_v2_food101/resolve/main/mobilenet_v2_food101.onnx?download=true",
+      "weights_sha256": "af237923fd4636f5c6156059e372871a2b63e4a851f377f1b92ae8c71d018890",
+      "weights_size_mb": 9.4,
+      "expected_metrics": {
+        "food101_top1": 0.763
+      },
+      "recommended_for": [
+        "Dish / food categorization in the customer's image (pizza vs sashimi vs pho vs paella vs ...)",
+        "Menu-photo cataloging, food-blog tagging, calorie-estimation upstream",
+        "When ImageNet-1k's 30-odd food classes aren't enough (Food-101 has 101)"
+      ],
+      "not_recommended_for": [
+        "Multi-dish images (single top-1 label per call; chain classify.image_multilabel_onnx for plates with multiple dishes)",
+        "Non-Western cuisines outside the Food-101 set (no curry / dim_sum / bao / poke etc.; consider ISIA-Food-500 once verified)",
+        "Object detection inside the dish (no bounding boxes; just whole-image class)"
+      ],
+      "limitations": [
+        "76.3% top-1 -- strong but not perfect; class confusion within similar dishes (e.g. spaghetti_bolognese vs spaghetti_carbonara)",
+        "Western-cuisine-heavy taxonomy (Food-101 source); some Asian / African dishes are out-of-distribution"
+      ],
+      "compose_with_methods": [
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "mobilenetv2_imagenet",
+      "task": "classification",
+      "family": "MobileNet",
+      "year": 2018,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/image_classification_mobilenet/image_classification_mobilenetv2_2022apr.onnx",
+      "weights_sha256": "c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5",
+      "weights_size_mb": 13.3,
+      "expected_metrics": {
+        "imagenet_top1": 71.9
+      },
+      "recommended_for": [
+        "Whole-image classification (scene / object category) on a CPU",
+        "A light, license-clean default for classify.image_classify_onnx"
+      ],
+      "not_recommended_for": [
+        "Localising objects (use detect.object_detect_onnx)",
+        "Fine-grained domains far from ImageNet (fine-tune your own)"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "preprocess.clahe",
+        "preprocess.white_balance",
+        "classify.image_classify_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "mobilenetv3_small_imagenet",
+      "task": "classification",
+      "family": "MobileNet",
+      "year": 2019,
+      "license": "BSD-3-Clause",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://huggingface.co/onnx-community/mobilenetv3_small_100.lamb_in1k/resolve/main/onnx/model.onnx",
+      "weights_sha256": "d36eea8c3298d339c232581dff18beed6651eacd607d0a531b7bdb100f8dc713",
+      "weights_size_mb": 9.7,
+      "expected_metrics": {
+        "imagenet_top1": 67.7
+      },
+      "recommended_for": [
+        "Ultra-low-latency classification on weak CPUs / microcontroller-class hardware"
+      ],
+      "not_recommended_for": [
+        "Accuracy-critical tasks (use ppresnet50_imagenet / efficientnetv2_s_imagenet)"
+      ],
+      "limitations": [
+        "Pre-2022 but still the go-to ultra-light edge classifier",
+        "ImageNet-1k label space; lower top-1 -- trade for speed"
+      ],
+      "compose_with_methods": [
+        "classify.image_classify_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "places365_resnet50_csail",
+      "task": "classification",
+      "family": "ResNet",
+      "year": 2017,
+      "license": "CC-BY-4.0",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://github.com/OPTIVIZDATA/optiviz-model-weights/releases/download/v2.0.0-models/places365_resnet50_csail.onnx",
+      "weights_sha256": "21a0931e52db9926fa03cf6ddd98bbb578f9e15ce556f15acea0bac5f60e7ef9",
+      "weights_size_mb": 92.5,
+      "expected_metrics": {
+        "places365_top1": 0.0,
+        "places365_top5": 0.0
+      },
+      "recommended_for": [
+        "Indoor scene / room-type classification (kitchen, bedroom, office, etc.)",
+        "365 categories spanning indoor + outdoor environments",
+        "When the customer asks 'what kind of room is this?' or 'classify this scene'"
+      ],
+      "not_recommended_for": [
+        "Object detection (use detect.*_onnx) -- Places365 outputs scene labels, not object boxes",
+        "ImageNet-style object classes ('Persian cat', 'broccoli') -- use mobilenetv2_imagenet etc."
+      ],
+      "limitations": [
+        "Distinguishes 365 scene types only -- won't categorize objects within the scene",
+        "Trained on natural photos; aerial / microscope / medical imagery is out-of-distribution"
+      ],
+      "compose_with_methods": [
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "ppresnet50_imagenet",
+      "task": "classification",
+      "family": "ResNet",
+      "year": 2022,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/image_classification_ppresnet/image_classification_ppresnet50_2022jan.onnx",
+      "weights_sha256": "ad5486b0de6c2171ea4d28c734c2fb7c5f64fcdbd97180a0ef515cf4b766a405",
+      "weights_size_mb": 97.8,
+      "expected_metrics": {
+        "imagenet_top1": 76.0
+      },
+      "recommended_for": [
+        "A higher-accuracy whole-image classifier than mobilenetv2_imagenet when CPU latency allows"
+      ],
+      "not_recommended_for": [
+        "Real-time on weak CPUs (use mobilenetv2_imagenet)",
+        "Object localisation (use a detector)"
+      ],
+      "limitations": [
+        "ImageNet-1k label space; fine-tune for domains far from ImageNet"
+      ],
+      "compose_with_methods": [
+        "preprocess.clahe",
+        "preprocess.white_balance",
+        "classify.image_classify_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "swin_tiny_imagenet",
+      "task": "classification",
+      "family": "Swin",
+      "year": 2021,
+      "license": "MIT",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://huggingface.co/Xenova/swin-tiny-patch4-window7-224/resolve/main/onnx/model.onnx",
+      "weights_sha256": "a2e93ebc2c741292850daf43b629d80ea24ac83594302d2efccb13bdb515b4ce",
+      "weights_size_mb": null,
+      "expected_metrics": {
+        "imagenet_top1": 81.2
+      },
+      "recommended_for": [
+        "A transformer-architecture classification baseline at 224px"
+      ],
+      "not_recommended_for": [
+        "Weak-CPU real-time (use mobilenetv2_imagenet)"
+      ],
+      "limitations": [
+        "ImageNet-1k label space",
+        "Transformer -- slightly heavier than a same-accuracy CNN on CPU"
+      ],
+      "compose_with_methods": [
+        "classify.image_classify_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "depth_anything_v2_small",
+      "task": "depth_estimation",
+      "family": "Depth-Anything",
+      "year": 2024,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 518,
+      "weights_url": "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx",
+      "weights_sha256": "afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c",
+      "weights_size_mb": 94.5,
+      "expected_metrics": {},
+      "recommended_for": [
+        "Monocular depth maps -- 3-D-ish scene understanding, background blur/bokeh, obstacle proximity, novel-view tricks"
+      ],
+      "not_recommended_for": [
+        "Metric distance measurement (relative depth)",
+        "Real-time CPU video at full resolution"
+      ],
+      "limitations": [
+        "Relative (not metric) depth -- for absolute scale use ZoeDepth/Metric3D (not yet in the zoo)",
+        "Use Depth-Anything-V2-Small only -- the Base & Large variants are CC-BY-NC (non-commercial)",
+        "518px input; downscale for real-time on CPU"
+      ],
+      "compose_with_methods": [
+        "detect.depth_estimate_onnx",
+        "utility.apply_colormap",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "midas_small",
+      "task": "depth_estimation",
+      "family": "MiDaS",
+      "year": 2021,
+      "license": "MIT",
+      "commercial_use": true,
+      "input_size": 256,
+      "weights_url": "https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx",
+      "weights_sha256": "2d8c6cb8f415229daf1eb041024208e2608c9f98e17c81cc7c6ecb449c56fd58",
+      "weights_size_mb": 63.7,
+      "expected_metrics": {},
+      "recommended_for": [
+        "Lightweight relative-depth on CPU/edge when Depth-Anything-V2 is too heavy"
+      ],
+      "not_recommended_for": [
+        "Best-quality depth (use depth_anything_v2_small)",
+        "Metric depth",
+        "DirectML EP on Windows (kernel correctness gap -- use CPU or CUDA, or switch to depth_anything_v2_small)"
+      ],
+      "limitations": [
+        "Relative depth",
+        "Older than Depth-Anything-V2 -- kept as a tiny, fast, MIT-licensed fallback",
+        "DirectML-incompatible: DirectML EP depth values diverge from CPU (pearson=0.55) -- prefer depth_anything_v2_small for DirectML deployments (verified at pearson>0.99)."
+      ],
+      "compose_with_methods": [
+        "detect.depth_estimate_onnx",
+        "utility.apply_colormap",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "fairface_resnet34_7race",
+      "task": "face_attribute",
+      "family": "FairFace",
+      "year": 2021,
+      "license": "BSD-3-Clause",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://github.com/yakhyo/fairface-onnx/releases/download/weights/fairface.onnx",
+      "weights_sha256": "9c8c47d437cd310538d233f2465f9ed0524cb7fb51882a37f74e8bc22437fdbf",
+      "weights_size_mb": 81.2,
+      "expected_metrics": {
+        "fairface_val_age_acc": 0.59,
+        "fairface_val_gender_acc": 0.94,
+        "fairface_val_race_acc": 0.74
+      },
+      "recommended_for": [
+        "Demographic-aware face analytics (cohort breakdown for retail, broadcast, etc.)",
+        "Bias-aware deployments -- FairFace's balanced training set reduces race-bias vs CelebA-trained alternatives",
+        "Sister T3a yunet_face_attr scenarios -- chain detect.face_detect_onnx upstream"
+      ],
+      "not_recommended_for": [
+        "Single-attribute tasks (a dedicated age- or gender-only model has lower latency)",
+        "Identity / recognition (use classify.face_embed_onnx)",
+        "Live vs printed-photo liveness (use classify.face_antispoof_onnx)"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "detect.face_detect_onnx",
+        "classify.face_attr_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "license_plate_detection_yunet",
+      "task": "face_detection",
+      "family": "YuNet",
+      "year": 2023,
+      "license": "MIT",
+      "commercial_use": true,
+      "input_size": 320,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/license_plate_detection_yunet/license_plate_detection_lpd_yunet_2023mar.onnx",
+      "weights_sha256": "6d4978a7b6d25514d5e24811b82bfb511d166bdd8ca3b03aa63c1623d4d039c7",
+      "weights_size_mb": 4.0,
+      "expected_metrics": {},
+      "recommended_for": [
+        "ANPR / license-plate localisation; tollgate, parking, traffic analytics"
+      ],
+      "not_recommended_for": [
+        "Face detection (use yunet_face_detection)",
+        "Reading the plate text (compose an OCR/text step after warping)"
+      ],
+      "limitations": [
+        "License plates only (not faces, despite the task tag); emits a 4-corner quad per plate (good input to preprocess.warp for rectification before OCR)",
+        "Uses model_format=lpd_yunet_post (v1.5.3, the OpenCV-Zoo single-tensor post-decoded export); compose detect.text_detect_onnx / an OCR step downstream for the plate text"
+      ],
+      "compose_with_methods": [
+        "preprocess.clahe",
+        "detect.face_detect_onnx",
+        "preprocess.warp",
+        "detect.text_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "yunet_face_detection",
+      "task": "face_detection",
+      "family": "YuNet",
+      "year": 2023,
+      "license": "MIT",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+      "weights_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "weights_size_mb": 0.2,
+      "expected_metrics": {
+        "widerface_easy": 88.7,
+        "widerface_medium": 87.1,
+        "widerface_hard": 75.6
+      },
+      "recommended_for": [
+        "Tiny, fast face detection with 5-point landmarks -- the light, license-clean default for detect.face_detect_onnx",
+        "Front-end for face alignment / recognition (the 5 landmarks drive the 112x112 similarity warp for sface_face_recognition)"
+      ],
+      "not_recommended_for": [
+        "Crowded / far-face scenes at small input_size (raise input_size, at more cost)",
+        "Generic object detection (face-only model)"
+      ],
+      "limitations": [
+        "Pass model_format=yunet_raw (the raw cls/obj/bbox/kps export, not the post-decoded [N,15] cv::FaceDetectorYN format)",
+        "Tiny faces below a few px are missed at input_size=320 -- raise input_size for crowds / far faces"
+      ],
+      "compose_with_methods": [
+        "preprocess.clahe",
+        "detect.face_detect_onnx",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "sface_face_recognition",
+      "task": "face_recognition",
+      "family": "SFace",
+      "year": 2021,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 112,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx",
+      "weights_sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+      "weights_size_mb": 36.9,
+      "expected_metrics": {
+        "lfw_acc": 99.4,
+        "agedb30_acc": 95.8
+      },
+      "recommended_for": [
+        "Face recognition / verification / clustering -- the permissive default (vs the research-licensed InsightFace ArcFace models)"
+      ],
+      "not_recommended_for": [
+        "Face *detection* (use yunet_face_detection first)",
+        "Unaligned crops (align with the detector's 5 landmarks first)"
+      ],
+      "limitations": [
+        "Open-set recognition: produces a 128-D embedding, not a label -- supply a reference gallery for identity matching",
+        "Expects a 112x112 *aligned* face crop (5-point similarity-transform alignment) -- run a face detector with landmarks first",
+        "Needs the classify.face_embed_onnx Method (embedding output + optional gallery cosine match)"
+      ],
+      "compose_with_methods": [
+        "detect.face_detect_onnx",
+        "preprocess.warp",
+        "classify.face_embed_onnx",
+        "classify.face_recognize",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "sixdrepnet_resnet50",
+      "task": "head_pose_estimation",
+      "family": "6DRepNet",
+      "year": 2022,
+      "license": "MIT",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://github.com/OPTIVIZDATA/optiviz-model-weights/releases/download/v2.0.0-models/sixdrepnet_resnet50.onnx",
+      "weights_sha256": "cf81d458802f8b658bcfa7d23b27cf20463d96be06105092c7a99a7e7387f16f",
+      "weights_size_mb": 150.0,
+      "expected_metrics": {
+        "aflw2000_mae_yaw": 0.0,
+        "aflw2000_mae_pitch": 0.0,
+        "aflw2000_mae_roll": 0.0
+      },
+      "recommended_for": [
+        "Driver-monitoring / attention systems (eyes-off-road = yaw beyond +/-20deg)",
+        "Gaze estimation pipelines (head pose as the coarse-grained prior to gaze regression)",
+        "AR avatars / live-portrait apps that need a coarse head rotation per frame",
+        "Sentiment/demographic chains where face orientation gates downstream classifiers"
+      ],
+      "not_recommended_for": [
+        "Body pose / full-skeleton tracking (use detect.keypoint_detect_onnx instead)",
+        "Single-class face presence (a face detector alone is cheaper)",
+        "Sub-degree precision applications -- 6DRepNet's typical error is ~3-6deg per axis",
+        "Profile faces (yaw > 75deg) -- detector may drop the box first; accuracy degrades anyway"
+      ],
+      "limitations": [
+        "Output convention: yaw +ve = look LEFT, pitch +ve = look UP, roll +ve = tilt RIGHT (per the 6DRepNet paper)",
+        "Expects a TIGHT face crop -- loose / wide crops from over-padded detectors degrade accuracy",
+        "Two ONNX export shapes in the wild: canonical 6-vector output OR pre-decoded 3-vector. The consumer method's 'model_format' must match what the operator picked."
+      ],
+      "compose_with_methods": [
+        "detect.face_detect_onnx",
+        "classify.face_attr_onnx",
+        "classify.face_embed_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "florence2_base_ft",
+      "task": "image_captioning",
+      "family": "Florence-2",
+      "year": 2024,
+      "license": "MIT",
+      "commercial_use": true,
+      "input_size": 768,
+      "weights_url": "https://huggingface.co/onnx-community/Florence-2-base/resolve/main/onnx/decoder_model.onnx",
+      "weights_sha256": "783ca1b3f3a47fe5771d1150a3a569cae00433fd78a927d662f50809d0010b72",
+      "weights_size_mb": 370.1,
+      "expected_metrics": {
+        "coco_caption_cider": 135.6
+      },
+      "recommended_for": [
+        "Natural-language image captioning (alt-text, indexing)",
+        "Scene OCR (task=ocr)"
+      ],
+      "not_recommended_for": [
+        "Fixed-taxonomy labels (use classify.image_classify_onnx)",
+        "Tight latency budgets"
+      ],
+      "limitations": [
+        "Heavy: 4 ONNX (~1.1 GB total); GPU strongly recommended",
+        "Caption/OCR text tasks shipped; <loc_xxx> grounding/detection tasks are a tracked follow-up"
+      ],
+      "compose_with_methods": [
+        "analyze.image_caption_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "nafnet_deblur_gopro",
+      "task": "image_restoration",
+      "family": "NAFNet",
+      "year": 2025,
+      "license": "MIT",
+      "commercial_use": true,
+      "input_size": 512,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/deblurring_nafnet/deblurring_nafnet_2025may.onnx",
+      "weights_sha256": "07263f416febecce10193dd648e950b22e397cf521eedab1a114ef77b2bc9587",
+      "weights_size_mb": 87.5,
+      "expected_metrics": {
+        "gopro_psnr": 33.7
+      },
+      "recommended_for": [
+        "Motion-deblurring frames before detection/OCR; restoring shaky-cam footage"
+      ],
+      "not_recommended_for": [
+        "Real-time",
+        "Defocus/out-of-focus blur (different model needed)"
+      ],
+      "limitations": [
+        "Trained on GoPro motion blur -- generalises imperfectly to defocus blur (use a defocus model) or compression artefacts",
+        "Needs preprocess.image_restore_onnx",
+        "~91 MB ONNX (largest in the registry); slow on CPU but OpenCV Zoo's official mirror so URL stability is good"
+      ],
+      "compose_with_methods": [
+        "preprocess.image_restore_onnx",
+        "detect.object_detect_onnx",
+        "detect.text_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "clip_vit_b32_dual",
+      "task": "image_text_embedding",
+      "family": "CLIP",
+      "year": 2021,
+      "license": "MIT",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/onnx/vision_model.onnx",
+      "weights_sha256": "fd6e1402a588279d1723c7534d4bcba5bc0b14b47dfab0e46f8c47b8270d7d40",
+      "weights_size_mb": 335.4,
+      "expected_metrics": {
+        "imagenet_zeroshot_top1": 63.2
+      },
+      "recommended_for": [
+        "Image embeddings for visual similarity / retrieval / dedup (caller-side NN search)",
+        "Zero-shot classification with arbitrary text labels (in-engine text encoding)"
+      ],
+      "not_recommended_for": [
+        "Direct class labels with a fixed taxonomy (use classify.image_classify_onnx)"
+      ],
+      "limitations": [
+        "Image tower = weights_url; text tower = companion_url (in-engine zero-shot); vocab+merges = clip_bpe tokenizer",
+        "Two ONNX (~600 MB total); GPU recommended for batch use"
+      ],
+      "compose_with_methods": [
+        "classify.image_embed_onnx",
+        "classify.zero_shot_classify_onnx",
+        "detect.object_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "siglip2_base_patch16_224_dual",
+      "task": "image_text_embedding",
+      "family": "SigLIP",
+      "year": 2025,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/main/onnx/vision_model.onnx",
+      "weights_sha256": "c0573e3f4140c3a7c4e9cc5912bd6b26a033b46a6a8e8af26cbea262b163bcad",
+      "weights_size_mb": 354.6,
+      "expected_metrics": {
+        "imagenet_zeroshot_top1": 78.2
+      },
+      "recommended_for": [
+        "Stronger image embeddings than CLIP-B/32 for visual similarity / retrieval / dedup (multilingual-trained, 2025 SOTA dual encoder)",
+        "Gallery indexing where embedding quality beats latency"
+      ],
+      "not_recommended_for": [
+        "Zero-shot text labels (use clip_vit_b32_dual until the sentencepiece tokenizer lands)",
+        "Direct class labels with a fixed taxonomy (use classify.image_classify_onnx)"
+      ],
+      "limitations": [
+        "Image tower only is engine-drivable today (classify.image_embed_onnx, normalize=siglip, input_size=224, 768-D output)",
+        "Text tower / zero-shot DEFERRED: SigLIP2 uses a Gemma sentencepiece tokenizer the engine does not implement (clip_bpe/gpt2_bpe/bert_wordpiece only)",
+        "Text tower ONNX is large (~1.13 GB); only fetch it when the sentencepiece path lands"
+      ],
+      "compose_with_methods": [
+        "classify.image_embed_onnx",
+        "detect.object_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "maskrcnn_resnet50_coco",
+      "task": "instance_segmentation",
+      "family": "Mask R-CNN",
+      "year": 2017,
+      "license": "BSD-3-Clause",
+      "commercial_use": true,
+      "input_size": 800,
+      "weights_url": "https://media.githubusercontent.com/media/onnx/models/main/validated/vision/object_detection_segmentation/mask-rcnn/model/MaskRCNN-12.onnx",
+      "weights_sha256": "5bf940c124d9117f6fae350c4e0d46df180cbb01981832b35fdbed148078b946",
+      "weights_size_mb": 169.7,
+      "expected_metrics": {
+        "coco_mask_map_50_95": 34.0
+      },
+      "recommended_for": [
+        "Per-instance masks with the highest accuracy -- the canonical two-stage instance segmenter",
+        "A clean-licensed instance-seg model (the YOLOv8-seg family is AGPL)"
+      ],
+      "not_recommended_for": [
+        "Real-time / edge -- two-stage Mask R-CNN is the slow end (~1 s/frame on CPU)"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "preprocess.image_enhance",
+        "segment.instance_segment_onnx",
+        "postprocess.detection_filter",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "retinexformer_lol",
+      "task": "low_light_enhancement",
+      "family": "Retinexformer",
+      "year": 2023,
+      "license": "MIT",
+      "commercial_use": true,
+      "input_size": 0,
+      "weights_url": "https://github.com/Kazuhito00/Retinexformer-ONNX-Sample/raw/main/onnx_models/retinexformer_lol_v1.onnx",
+      "weights_sha256": "6c886dd2b871bbe62f57b738ac34fec315f69354c9480ef377efa03feeb5c2b8",
+      "weights_size_mb": 6.5,
+      "expected_metrics": {
+        "lol_v1_psnr": 25.2
+      },
+      "recommended_for": [
+        "Learned low-light enhancement (better than the classical preprocess.bimef_enhance / clahe on hard night scenes)"
+      ],
+      "not_recommended_for": [
+        "Real-time CPU",
+        "When the classical preprocess.bimef_enhance is sufficient (no model download needed)"
+      ],
+      "limitations": [
+        "Trained on LOL (indoor low-light) -- extreme noise / colour-cast scenes may need fine-tuning",
+        "Needs preprocess.image_restore_onnx"
+      ],
+      "compose_with_methods": [
+        "preprocess.image_restore_onnx",
+        "detect.object_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "detr_resnet50_coco",
+      "task": "object_detection",
+      "family": "DETR",
+      "year": 2020,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 800,
+      "weights_url": "https://huggingface.co/Xenova/detr-resnet-50/resolve/main/onnx/model.onnx",
+      "weights_sha256": "5dffb3205e68b0be1686eea283ecf87e7592d3dceed5dfc83249f7303e9e95e8",
+      "weights_size_mb": 159.1,
+      "expected_metrics": {
+        "coco_map_50_95": 42.0
+      },
+      "recommended_for": [
+        "Transformer-based set-prediction detection (no anchor NMS needed)",
+        "When you want a DETR-family detector beyond RT-DETR (rtdetr_r18_coco)"
+      ],
+      "not_recommended_for": [
+        "CPU real-time (~700 ms/frame -- use rtdetr_r18_coco or nanodet)",
+        "Tiny / crowded objects (DETR's 100-query budget limits dense scenes)"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "preprocess.image_enhance",
+        "postprocess.detection_filter",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "dfine_m_coco",
+      "task": "object_detection",
+      "family": "D-FINE",
+      "year": 2024,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://huggingface.co/onnx-community/dfine_m_coco-ONNX/resolve/main/onnx/model.onnx",
+      "weights_sha256": "70aaa837978a06ba44ad17398c7079ae5a1a7b1a9032b5d7053981e1ada02d6b",
+      "weights_size_mb": null,
+      "expected_metrics": {
+        "coco_map_50_95": 52.3
+      },
+      "recommended_for": [
+        "A balanced 2024 detector -- better accuracy than dfine_s_coco at moderate cost"
+      ],
+      "not_recommended_for": [
+        "CPU real-time (use dfine_s_coco / rtdetr_r18_coco)",
+        "DirectML EP on Windows (kernel correctness gap -- use CPU or CUDA)"
+      ],
+      "limitations": [
+        "COCO-80 classes only",
+        "DirectML-incompatible: DirectML EP disagrees with CPU (argmax_agree=0.53, pearson=0.58). Use CPU or CUDA EP; AVOID DirectML."
+      ],
+      "compose_with_methods": [
+        "postprocess.nms",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "dfine_m_obj365",
+      "task": "object_detection",
+      "family": "D-FINE",
+      "year": 2024,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://huggingface.co/onnx-community/dfine_m_obj365-ONNX/resolve/main/onnx/model.onnx",
+      "weights_sha256": "2fb7d73e2df5be2b1032381d191d6d26d1bca44b23d3eb79af1cbd9e3b19356c",
+      "weights_size_mb": 75.5,
+      "expected_metrics": {},
+      "recommended_for": [
+        "Detecting a wide variety of object types - a wide, broad, open or diverse range of object categories (~365 Objects365 classes vs the 80 in the COCO detectors)",
+        "Tasks asking for many different object types beyond the usual COCO set, or hundreds of object categories",
+        "When the wanted objects are uncommon, unusual or rare, or simply not in COCO-80 (furniture detail, kitchenware, sports gear, accessories, etc.)"
+      ],
+      "not_recommended_for": [
+        "Plain COCO-80 tasks (rtdetr_r18_coco / dfine_m_coco are faster and verified)",
+        "Latency-critical edge CPU"
+      ],
+      "limitations": [
+        "Objects365 taxonomy (366-entry label space, index 0 = 'None') - NOT COCO class names",
+        "Class indices must match classes_inline exactly; reorder if a different export changes the order",
+        "DirectML-incompatible (carries over from the D-FINE decoder) - use CPU or CUDA EP",
+        "Verify on first use: confirm class-0 ('None') detections are absent or filtered"
+      ],
+      "compose_with_methods": [
+        "postprocess.nms",
+        "track.bytetrack",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "dfine_s_coco",
+      "task": "object_detection",
+      "family": "D-FINE",
+      "year": 2024,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://huggingface.co/onnx-community/dfine_s_coco-ONNX/resolve/main/onnx/model.onnx",
+      "weights_sha256": "cd8a49a945feda6d28c6304ae8ae85c2759ba1d78a5a83a22c5ce8db82ef7238",
+      "weights_size_mb": 39.6,
+      "expected_metrics": {
+        "coco_map_50_95": 48.5
+      },
+      "recommended_for": [
+        "2024 SOTA-class small detector -- D-FINE-S beats most YOLO-S at similar latency, Apache-licensed"
+      ],
+      "not_recommended_for": [
+        "Edge CPU real-time (use nanodet_plus_m_coco)",
+        "DirectML EP on Windows (kernel correctness gap on the D-FINE decoder -- use CPU or CUDA)"
+      ],
+      "limitations": [
+        "Verify the ONNX output layout matches the rt_detr flavour-b path (dets/labels/scores) on first use",
+        "DirectML-incompatible: DirectML EP disagrees with CPU on this model's decoder head (argmax_agree=0.36, pearson=0.51 on a real test image -- see release/v1.4.1/CPU_GPU_RUNNABILITY.md). Use CPU EP or CUDA EP; AVOID DirectML."
+      ],
+      "compose_with_methods": [
+        "postprocess.nms",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "doclayout_yolo",
+      "task": "object_detection",
+      "family": "DocLayout-YOLO",
+      "year": 2024,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 1024,
+      "weights_url": "https://huggingface.co/wybxc/DocLayout-YOLO-DocStructBench-onnx/resolve/main/doclayout_yolo_docstructbench_imgsz1024.onnx",
+      "weights_sha256": "fece9af02f618b603ff7921ccec6861d13e7e1f9830e091dfb7e8ad9311e5b21",
+      "weights_size_mb": 71.8,
+      "expected_metrics": {
+        "doclaynet_map_50": 0.0
+      },
+      "recommended_for": [
+        "Document layout analysis -- extract text blocks / titles / tables / figures from page images",
+        "Pre-step for OCR pipelines: detect blocks, then run recognize.text_recognize_onnx per crop",
+        "Table extraction (detect 'table' boxes, then route each to a table-structure model)",
+        "Page segmentation for RAG / structured-extraction workflows"
+      ],
+      "not_recommended_for": [
+        "General object detection (use rtdetr_r18_coco / similar with detect.object_detect_onnx)",
+        "Per-character OCR (this finds BLOCKS; recognize.* methods read the text)",
+        "Table CELL detection (use a dedicated table-structure model downstream)"
+      ],
+      "limitations": [
+        "Trained on DocLayNet + custom data; specialised document types (legal forms, scientific papers with complex equations) may need fine-tuning",
+        "1024 input is bandwidth-heavy at scale; can use input_size=640 with a small accuracy hit for footnotes / page numbers",
+        "No internal NMS -- chain postprocess.nms downstream (per the existing detection convention)"
+      ],
+      "compose_with_methods": [
+        "detect.text_detect_onnx",
+        "recognize.text_recognize_onnx",
+        "recognize.text_recognize_seq2seq_onnx",
+        "postprocess.nms",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "faster_rcnn_resnet50_coco",
+      "task": "object_detection",
+      "family": "Faster R-CNN",
+      "year": 2017,
+      "license": "BSD-3-Clause",
+      "commercial_use": true,
+      "input_size": 800,
+      "weights_url": "https://media.githubusercontent.com/media/onnx/models/main/validated/vision/object_detection_segmentation/faster-rcnn/model/FasterRCNN-12.onnx",
+      "weights_sha256": "789104f5a47f008450a37e02da8a8d3642766ed10d91238312b1532fe72789a6",
+      "weights_size_mb": 168.5,
+      "expected_metrics": {
+        "coco_map_50_95": 37.0
+      },
+      "recommended_for": [
+        "Accuracy over speed -- two-stage detection with a high-quality RPN",
+        "When precision matters more than latency and you have a GPU"
+      ],
+      "not_recommended_for": [
+        "Real-time anything on CPU (~900 ms/frame -- use rtdetr_r18_coco / yolox_s_coco)",
+        "Edge devices"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "preprocess.image_enhance",
+        "postprocess.detection_filter",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "mediapipe_palm_detect",
+      "task": "object_detection",
+      "family": "MediaPipe",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 192,
+      "weights_url": "https://huggingface.co/opencv/palm_detection_mediapipe/resolve/main/palm_detection_mediapipe_2023feb.onnx",
+      "weights_sha256": "78ff51c38496b7fc8b8ebdb6cc8c1abb02fa6c38427c6848254cdaba57fcce7c",
+      "weights_size_mb": 3.7,
+      "expected_metrics": {
+        "mediapipe_palm_recall": 0.0
+      },
+      "recommended_for": [
+        "Upstream palm/hand detection feeding the existing mediapipe_hand_21kpt keypoint model",
+        "Sign-language tutor / gesture-driven UI / hand-tracking pipelines"
+      ],
+      "not_recommended_for": [
+        "Multi-class hand-pose / gesture classification (no class semantics -- palm only)",
+        "Far-field hand detection (>3m from camera) -- MediaPipe palm targets near-field hand tracking"
+      ],
+      "limitations": [
+        "Single class; if the customer needs hand vs face vs object discrimination, add an upstream classifier",
+        "Optimised for the MediaPipe Hands pipeline -- palm-only detector is the canonical front-end",
+        "Input is NHWC ([1,192,192,3]) per MediaPipe convention; the blazeface decoder handles the layout"
+      ],
+      "compose_with_methods": [
+        "detect.keypoint_detect_onnx",
+        "utility.draw_keypoints",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "nanodet_plus_m_coco",
+      "task": "object_detection",
+      "family": "NanoDet",
+      "year": 2021,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 320,
+      "weights_url": "https://github.com/RangiLyu/nanodet/releases/download/v1.0.0-alpha-1/nanodet-plus-m_320.onnx",
+      "weights_sha256": "4f12723cce3d48e47ca92cb925ba74d97a965c069208edca660bbb9f7ce2c610",
+      "weights_size_mb": null,
+      "expected_metrics": {
+        "coco_map_50_95": 27.0
+      },
+      "recommended_for": [
+        "Edge / embedded CPU deployment (Pi, Jetson Nano)",
+        "Real-time on low-power devices"
+      ],
+      "not_recommended_for": [
+        "Large-object accuracy-critical tasks (use rtdetr_r18_coco)"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "preprocess.image_enhance",
+        "postprocess.nms",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "person_detection_mediapipe",
+      "task": "object_detection",
+      "family": "MediaPipe",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/person_detection_mediapipe/person_detection_mediapipe_2023mar.onnx",
+      "weights_sha256": "47fd5599d6fa17608f03e0eb0ae230baa6e597d7e8a2c8199fe00abea55a701f",
+      "weights_size_mb": null,
+      "expected_metrics": {},
+      "recommended_for": [
+        "Lightweight person detection for single/few-person scenes (fitness, AR, presence)"
+      ],
+      "not_recommended_for": [
+        "Crowded scenes / surveillance (use rtdetr_r18_coco or rtmdet_s_coco restricted to 'person')"
+      ],
+      "limitations": [
+        "Detects upright (not heavily occluded) people; tuned for the MediaPipe holistic pipeline, not crowd scenes",
+        "Needs the MediaPipe-SSD anchor decode (the blazeface decode path with the MediaPipe anchor set)"
+      ],
+      "compose_with_methods": [
+        "track.kalman_hungarian",
+        "detect.keypoint_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtdetr_r101_coco",
+      "task": "object_detection",
+      "family": "RT-DETR",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://huggingface.co/onnx-community/rtdetr_r101vd/resolve/main/onnx/model.onnx",
+      "weights_sha256": "685d7909bafb80d4d2719503e3411109e033de6e0a5ef0f828a9c5069a5e76db",
+      "weights_size_mb": null,
+      "expected_metrics": {
+        "coco_map_50_95": 54.3
+      },
+      "recommended_for": [
+        "Highest-accuracy real-time detection when a GPU is available"
+      ],
+      "not_recommended_for": [
+        "CPU / edge (use rtdetr_r18_coco or nanodet_plus_m_coco)"
+      ],
+      "limitations": [
+        "Large (~280 MB) -- GPU-class only; ~1 s/frame on CPU",
+        "COCO-80 classes; fine-tune for niche domains"
+      ],
+      "compose_with_methods": [
+        "preprocess.image_enhance",
+        "postprocess.nms",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtdetr_r18_coco",
+      "task": "object_detection",
+      "family": "RT-DETR",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://huggingface.co/onnx-community/rtdetr_r18vd/resolve/main/onnx/model.onnx",
+      "weights_sha256": "11843b02455cc24009aed24d4c40db721b1093be5ccd6bbe7b9c441abb1d0558",
+      "weights_size_mb": 78.7,
+      "expected_metrics": {
+        "coco_map_50_95": 46.5,
+        "coco_map_50": 63.8
+      },
+      "recommended_for": [
+        "General-purpose object detection on 80 COCO classes",
+        "When you have GPU available and want better small-object recall than YOLO"
+      ],
+      "not_recommended_for": [
+        "Edge / Pi-class CPU (use nanodet_plus_m_coco instead)",
+        "Single-class niche tasks (fine-tune your own; don't use COCO pretrain)",
+        "Detecting a wide variety or broad range of uncommon object types beyond the 80 COCO classes (use dfine_m_obj365)"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "preprocess.image_enhance",
+        "postprocess.nms",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtdetr_r50_coco",
+      "task": "object_detection",
+      "family": "RT-DETR",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://huggingface.co/onnx-community/rtdetr_r50vd/resolve/main/onnx/model.onnx",
+      "weights_sha256": "b1a6aa26c56b7838b02c2b5fa66d312deee1295095ea5e85f5679a6f41eee855",
+      "weights_size_mb": 167.3,
+      "expected_metrics": {
+        "coco_map_50_95": 53.1
+      },
+      "recommended_for": [
+        "Higher-accuracy object detection when you have a GPU",
+        "When rtdetr_r18_coco's recall isn't enough and latency budget allows"
+      ],
+      "not_recommended_for": [
+        "CPU real-time (~600 ms/frame at 640 -- use rtdetr_r18_coco or nanodet)",
+        "Edge / Pi-class hardware"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "preprocess.image_enhance",
+        "postprocess.nms",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtdetrv2_s_coco",
+      "task": "object_detection",
+      "family": "RT-DETR",
+      "year": 2024,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://huggingface.co/onnx-community/rtdetr_v2_r18vd-ONNX/resolve/main/onnx/model.onnx",
+      "weights_sha256": "583a236ac21c95a7fd94f284fc21485e42355bfef82c27011ba78fbc09ee87e2",
+      "weights_size_mb": null,
+      "expected_metrics": {
+        "coco_map_50_95": 48.1
+      },
+      "recommended_for": [
+        "A 2024 RT-DETR refresh -- strong small-object recall, anchor-free, no NMS"
+      ],
+      "not_recommended_for": [
+        "Pi-class edge (use nanodet_plus_m_coco)"
+      ],
+      "limitations": [
+        "COCO-80 classes only"
+      ],
+      "compose_with_methods": [
+        "postprocess.nms",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtmdet_s_coco",
+      "task": "object_detection",
+      "family": "RTMDet",
+      "year": 2022,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://huggingface.co/bukuroo/RTMDet-ONNX/resolve/main/rtmdet-s-coco.onnx",
+      "weights_sha256": "22de7e20d483e69b1ed202beafe1d237b0e1d99d7ddb7c3d4895fb1036c3384d",
+      "weights_size_mb": 38.5,
+      "expected_metrics": {
+        "coco_map_50_95": 44.6
+      },
+      "recommended_for": [
+        "A balanced Apache-licensed detector when rtmdet_tiny_coco's accuracy isn't enough"
+      ],
+      "not_recommended_for": [
+        "Edge CPU real-time (use nanodet_plus_m_coco / rtmdet_tiny_coco)"
+      ],
+      "limitations": [
+        "Single-fixed-shape input [1,3,640,640] -- letterbox before inference",
+        "COCO-80 classes only"
+      ],
+      "compose_with_methods": [
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtmdet_tiny_coco",
+      "task": "object_detection",
+      "family": "RTMDet",
+      "year": 2022,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://huggingface.co/bukuroo/RTMDet-ONNX/resolve/main/rtmdet-tiny-coco.onnx",
+      "weights_sha256": "f25bab7abb4ccfba4f785b90e8bc1bf1dec432e8878a9ecef9a79e3f6f9a62a5",
+      "weights_size_mb": 21.3,
+      "expected_metrics": {
+        "coco_map_50_95": 41.1
+      },
+      "recommended_for": [
+        "Fast Apache-licensed detector -- RTMDet-tiny is a strong YOLO-S competitor from the OpenMMLab ecosystem"
+      ],
+      "not_recommended_for": [
+        "Drop-in use without letterboxing the input (fixed 640x640)"
+      ],
+      "limitations": [
+        "Single-fixed-shape input [1,3,640,640] -- letterbox/pad smaller images before inference",
+        "COCO-80 classes only"
+      ],
+      "compose_with_methods": [
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "yolox_s_coco",
+      "task": "object_detection",
+      "family": "YOLOX",
+      "year": 2021,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/object_detection_yolox/object_detection_yolox_2022nov.onnx",
+      "weights_sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+      "weights_size_mb": 34.2,
+      "expected_metrics": {
+        "coco_map_50_95": 40.5
+      },
+      "recommended_for": [
+        "Anchor-free object detection with a strong speed/accuracy tradeoff",
+        "Apache-2.0 alternative to the YOLOv5/v8 family (which are AGPL)"
+      ],
+      "not_recommended_for": [
+        "Extreme low-power edge real-time (use NanoDet)",
+        "Highest-accuracy needs (use RT-DETR or a torchvision two-stage model)"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "postprocess.nms",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "yolox_tiny_coco",
+      "task": "object_detection",
+      "family": "YOLOX",
+      "year": 2021,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 416,
+      "weights_url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx",
+      "weights_sha256": "427cc366d34e27ff7a03e2899b5e3671425c262ea2291f88bb942bc1cc70b0f7",
+      "weights_size_mb": null,
+      "expected_metrics": {
+        "coco_map_50_95": 32.8
+      },
+      "recommended_for": [
+        "Tiny Apache-2.0 detector for CPU/edge -- the smaller sibling of the verified yolox_s_coco"
+      ],
+      "not_recommended_for": [
+        "Accuracy-critical tasks (use yolox_s_coco / rtdetr_r18_coco)"
+      ],
+      "limitations": [
+        "Pre-2022 but still a solid Apache-2.0 small detector -- kept until a clearly-better permissive sub-5M model lands",
+        "COCO-80 classes only"
+      ],
+      "compose_with_methods": [
+        "postprocess.nms",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "grounding_dino_tiny",
+      "task": "open_vocab_detection",
+      "family": "Grounding-DINO",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 800,
+      "weights_url": "https://huggingface.co/onnx-community/grounding-dino-tiny-ONNX/resolve/main/onnx/model_quantized.onnx",
+      "weights_sha256": "70bf2d3310d1ae73769c96a71e00cbf2861eb33a1f4d97d84a108a7bf02c03c9",
+      "weights_size_mb": 194.4,
+      "expected_metrics": {
+        "coco_zeroshot_ap": 48.4
+      },
+      "recommended_for": [
+        "Strong zero-shot detection (better COCO-zeroshot AP than OWLv2); phrase-grounding ('the man in the red shirt')"
+      ],
+      "not_recommended_for": [
+        "Real-time / CPU-only",
+        "Fixed known classes"
+      ],
+      "limitations": [
+        "Large + slow on CPU; GPU recommended",
+        "Needs a BERT WordPiece tokenizer -- first cut requires pre-tokenized input_ids; in-engine tokenization is v1.x",
+        "v1.5.2: int8-quantized variant (the onnx-community/grounding-dino-tiny-ONNX `model_quantized.onnx`, ~204 MB); fp16 (360 MB) and fp32 (719 MB) variants are also published under the same repo if you need the extra precision",
+        "v1.5.2: blocked at the EP smoke-test layer. The model loads cleanly on ORT CPU EP, but scripts/verify_v14_model.py's generic aux-input synthesizer fails Gather_2 -- Grounding-DINO requires valid BERT WordPiece token_ids and sequential position_ids that the synthesizer's `np.ones(...)` fill doesn't produce. Unblock path (v1.5.3): extend verify_v14_model.py with a grounding_dino-aware input branch (sequential position_ids, masking that satisfies text_self_attention_masks shape), OR ship a dedicated verifier script that pre-tokenizes a real prompt via scripts/tokenize_prompts.py. Separately, the C++ method `detect.open_vocab_detect_onnx` currently decodes only `model_format=owlv2`; the grounding_dino decoder branch is also a follow-up."
+      ],
+      "compose_with_methods": [
+        "detect.open_vocab_detect_onnx",
+        "postprocess.nms",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "owlv2_base_patch16",
+      "task": "open_vocab_detection",
+      "family": "OWL-ViT",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 960,
+      "weights_url": "https://huggingface.co/Xenova/owlv2-base-patch16-ensemble/resolve/main/onnx/model.onnx",
+      "weights_sha256": "a58f0efe148481660a0b1e4843b59cf7af52c8d2965afb6abc98a252c63552d2",
+      "weights_size_mb": 585.9,
+      "expected_metrics": {
+        "lvis_ap_rare": 23.3
+      },
+      "recommended_for": [
+        "Detecting arbitrary object categories by text prompt without retraining -- 'find the red backpack', long-tail / novel classes, zero-shot"
+      ],
+      "not_recommended_for": [
+        "Real-time / CPU-only deployments",
+        "Fixed known classes where a fast COCO detector suffices"
+      ],
+      "limitations": [
+        "Large (~600 MB) and slow on CPU (~seconds/image) -- GPU strongly recommended",
+        "Needs text tokenization (a CLIP BPE tokenizer): the first cut requires pre-tokenized input_ids (use scripts/tokenize_prompts.py); in-engine tokenization is v1.x"
+      ],
+      "compose_with_methods": [
+        "detect.open_vocab_detect_onnx",
+        "postprocess.nms",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "mediapipe_hand_21kpt",
+      "task": "pose_estimation",
+      "family": "MediaPipe",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 224,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/handpose_estimation_mediapipe/handpose_estimation_mediapipe_2023feb.onnx",
+      "weights_sha256": "db0898ae717b76b075d9bf563af315b29562e11f8df5027a1ef07b02bef6d81c",
+      "weights_size_mb": 3.9,
+      "expected_metrics": {
+        "freihand_pck": 95.0
+      },
+      "recommended_for": [
+        "Single-hand keypoints via detect.keypoint_detect_onnx decode=mediapipe (sign-language demos, gesture recognition, AR/VR)",
+        "Pairs with palm_detection_mediapipe upstream OR with the wrist landmark from mediapipe_pose_33kpt for full-body+hand chains"
+      ],
+      "not_recommended_for": [
+        "Multi-hand without an upstream palm detector (top-down model)",
+        "When you want full-body keypoints (use mediapipe_pose_33kpt -- the 33-landmark pose includes wrists)"
+      ],
+      "limitations": [
+        "Top-down: expects a single-hand crop (run a palm detector first OR use the body chain's wrist landmark to crop); the BlazeHand pipeline normally also runs a palm-detector ROI stage",
+        "Pass decode=mediapipe, num_keypoints=21, keypoint_layout=hand_mediapipe21, normalize=0to1, input_size=224",
+        "21-landmark layout (NOT 17-COCO body); recommend.wants_hand needs to route here, not to mediapipe_pose_33kpt",
+        "Tiny (~4 MB) -- fast on CPU"
+      ],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "detect.keypoint_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "mediapipe_pose_33kpt",
+      "task": "pose_estimation",
+      "family": "MediaPipe",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 256,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/pose_estimation_mediapipe/pose_estimation_mediapipe_2023mar.onnx",
+      "weights_sha256": "9d89c599319a18fb7d2e28451a883476164543182bafca5f09eb2cf767ed2f3f",
+      "weights_size_mb": 5.3,
+      "expected_metrics": {
+        "blazepose_pck": 90.0
+      },
+      "recommended_for": [
+        "Single-person body keypoints via detect.keypoint_detect_onnx decode=mediapipe",
+        "Fitness / sport / ergonomics analytics downstream of a person detector"
+      ],
+      "not_recommended_for": [
+        "Multi-person without an upstream person detector (top-down model)",
+        "When you only need COCO-17 body joints (use rtmpose_t/s_body_17kpt -- fewer landmarks, simpler skeleton)",
+        "When the downstream consumer ASSUMES COCO-17 indices: either route to rtmpose_t/s/m_body_17kpt (verified at v1.6.2, Apache-2.0) OR chain utility.remap_keypoints after this method (source_layout=pose_blazepose33, target_layout=person_coco17 -- v1.6.3+)"
+      ],
+      "limitations": [
+        "Top-down: expects a single-person crop (run a person detector first); the BlazePose pipeline normally also runs a pose-detector ROI stage",
+        "Pass decode=mediapipe, num_keypoints=33, keypoint_layout=pose_blazepose33, normalize=0to1, input_size=256",
+        "33-landmark BlazePose layout (NOT COCO-17); the mediapipe decode auto-detects normalised-vs-pixel coords"
+      ],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "detect.keypoint_detect_onnx",
+        "utility.remap_keypoints",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtmo_s_body_17kpt",
+      "task": "pose_estimation",
+      "family": "RTMO",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 640,
+      "weights_url": "https://download.openmmlab.com/mmpose/v1/projects/rtmo/onnx_sdk/rtmo-s_8xb32-600e_body7-640x640-dac2bf74_20231211.zip",
+      "weights_sha256": "d0703d40d19f3921da51ae725402d5fdae4d2478c7442072d3101bd396f370d8",
+      "weights_size_mb": 37.8,
+      "expected_metrics": {
+        "coco_pose_ap": 67.0
+      },
+      "recommended_for": [
+        "Multi-person sports / dance / fitness / crowd-pose scenes where a separate person detector misses overlapping people",
+        "When you don't have person bboxes to feed a top-down model",
+        "End-to-end pipeline: one model emits both boxes AND keypoints"
+      ],
+      "not_recommended_for": [
+        "Single-person crops (rtmpose_t/s/m_body_17kpt is faster + slightly more accurate)",
+        "Real-time on CPU (~120ms/frame; use GPU)"
+      ],
+      "limitations": [
+        "Bottom-up multi-person: ONE forward pass on the whole frame emits N persons (no upstream person detector required)",
+        "640x640 square input -- non-square frames should letterbox",
+        "Slower than top-down RTMPose-t per single person, but doesn't need an upstream detector + scales better for multi-person scenes"
+      ],
+      "compose_with_methods": [
+        "detect.keypoint_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtmpose_hand_21kpt",
+      "task": "pose_estimation",
+      "family": "RTMPose",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 256,
+      "weights_url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-m_simcc-hand5_pt-aic-coco_210e-256x256-74fb594_20230320.zip",
+      "weights_sha256": "39e858936bca0f94c09847d4e70b68a51d6c0adac61f36b457fcadb54621cd29",
+      "weights_size_mb": 52.5,
+      "expected_metrics": {
+        "hand_pck": 96.0
+      },
+      "recommended_for": [
+        "Hand keypoints / gesture recognition downstream of a hand detector"
+      ],
+      "not_recommended_for": [
+        "Whole-scene multi-hand without an upstream detector"
+      ],
+      "limitations": [
+        "Top-down: expects a single-hand crop -- run a hand/palm detector first",
+        "21-keypoint hand layout -- pass keypoint_layout=hand21 and add the hand21 skeleton in utility.annotate_and_render"
+      ],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "detect.keypoint_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtmpose_l_body_17kpt",
+      "task": "pose_estimation",
+      "family": "RTMPose",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 192,
+      "weights_url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-l_simcc-body7_pt-body7_420e-256x192-4dba18fc_20230504.zip",
+      "weights_sha256": "cff059fd58a2c0d5fabaddcd66a96abcfb327563bcb0149ea59c9de4a8990fe2",
+      "weights_size_mb": 105.5,
+      "expected_metrics": {
+        "coco_pose_ap": 77.8
+      },
+      "recommended_for": [
+        "Flagship body-pose accuracy when rtmpose_m_body_17kpt's AP isn't enough (e.g. clinical / sports-analytics demos)",
+        "Offline / batch / GPU-served pipelines where the extra 30ms is acceptable"
+      ],
+      "not_recommended_for": [
+        "Edge / mobile / real-time CPU",
+        "When rtmpose_t/s already meets the use-case"
+      ],
+      "limitations": [
+        "Top-down (needs a person crop) -- chain detect.object_detect_onnx + nms upstream",
+        "Rectangular 192x256 input (declared via input_w/input_h)",
+        "Larger than rtmpose-m (~106 MB cached); higher latency than rtmpose-t/s but flagship accuracy"
+      ],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "detect.keypoint_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtmpose_m_body_17kpt",
+      "task": "pose_estimation",
+      "family": "RTMPose",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 192,
+      "weights_url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip",
+      "weights_sha256": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+      "weights_size_mb": 51.8,
+      "expected_metrics": {
+        "coco_pose_ap": 75.3
+      },
+      "recommended_for": [
+        "Higher-accuracy person keypoints when rtmpose_s_body_17kpt's AP isn't enough"
+      ],
+      "not_recommended_for": [
+        "Edge real-time (use rtmpose_t/s)",
+        "Multi-person without a detector"
+      ],
+      "limitations": [
+        "Top-down (needs a person crop)",
+        "Rectangular 192x256 input"
+      ],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "detect.keypoint_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtmpose_s_body_17kpt",
+      "task": "pose_estimation",
+      "family": "RTMPose",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 192,
+      "weights_url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-s_simcc-body7_pt-body7_420e-256x192-acd4a1ef_20230504.zip",
+      "weights_sha256": "9aeb635b83f86aea45cf45d85798f7eba1a162de8e0d721c44e54fe5eebaf47d",
+      "weights_size_mb": 20.9,
+      "expected_metrics": {
+        "coco_pose_ap": 71.6
+      },
+      "recommended_for": [
+        "Person body keypoints downstream of a person detector (sport, ergonomics, safety-vest demos)"
+      ],
+      "not_recommended_for": [
+        "Multi-person without an upstream detector (top-down)",
+        "Whole-body / hands (use rtmw_l_wholebody_133kpt / rtmpose_hand_21kpt)"
+      ],
+      "limitations": [
+        "Top-down: expects a single-person crop -- run a person detector first, crop per box, then call this",
+        "Rectangular 192x256 input (the engine assumes square; pad/letterbox)"
+      ],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "detect.keypoint_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtmpose_t_body_17kpt",
+      "task": "pose_estimation",
+      "family": "RTMPose",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 192,
+      "weights_url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-t_simcc-body7_pt-body7_420e-256x192-026a1439_20230504.zip",
+      "weights_sha256": "a6c2f6a3896a4d51131d14d7a80a3d08b50f559af5a58a45d5b098aef510a70f",
+      "weights_size_mb": 12.7,
+      "expected_metrics": {
+        "coco_pose_ap": 68.5
+      },
+      "recommended_for": [
+        "Person-keypoint estimation downstream of a person detector",
+        "Sport / fitness / safety-vest compliance demos"
+      ],
+      "not_recommended_for": [
+        "Multi-person without an upstream person detector (top-down model)"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "rtmw_l_wholebody_133kpt",
+      "task": "pose_estimation",
+      "family": "RTMPose",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 192,
+      "weights_url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "weights_sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "weights_size_mb": 218.1,
+      "expected_metrics": {
+        "coco_wholebody_ap": 70.1
+      },
+      "recommended_for": [
+        "Whole-body keypoints -- body + feet + face + both hands in one pass (sign language, AR avatars, gait+gesture)"
+      ],
+      "not_recommended_for": [
+        "When you only need body-17 (use rtmpose_s/m -- cheaper)",
+        "Multi-person without a detector"
+      ],
+      "limitations": [
+        "Top-down (needs a person crop)",
+        "133-keypoint COCO-WholeBody layout -- pass keypoint_layout=wholebody133 and add the wholebody133 skeleton in utility.annotate_and_render",
+        "288x384 rectangular input"
+      ],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "detect.keypoint_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "efficientsam_ti",
+      "task": "promptable_segmentation",
+      "family": "SAM",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 1024,
+      "weights_url": "https://github.com/labelmeai/efficient-sam/releases/download/onnx-models-20231225/efficient_sam_vitt.onnx",
+      "weights_sha256": "42cde9103c6d5c2b8be4c15b862e47f525c2c55af1a258293141a00859fe7a71",
+      "weights_size_mb": 39.4,
+      "expected_metrics": {
+        "sa_1b_iou": 73.0
+      },
+      "recommended_for": [
+        "Promptable cutout (click a point / draw a box -> mask); detect-then-segment using bboxes as prompts"
+      ],
+      "not_recommended_for": [
+        "Real-time CPU video",
+        "Class-aware semantic segmentation (use pphumanseg_human_seg / pidnet_s_cityscapes)"
+      ],
+      "limitations": [
+        "Promptable (needs a point or box prompt); not class-aware",
+        "Single-file ONNX (~41 MB) -- encoder + prompt encoder + mask decoder fused into one graph; consumed via segment.promptable_segment_onnx with sam_layout=single_file (Phase D)"
+      ],
+      "compose_with_methods": [
+        "segment.promptable_segment_onnx",
+        "detect.object_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "mobilesam_decoder",
+      "task": "promptable_segmentation",
+      "family": "SAM",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 1024,
+      "weights_url": "https://huggingface.co/Xenova/slimsam-77-uniform/resolve/main/onnx/prompt_encoder_mask_decoder.onnx",
+      "weights_sha256": "f4514391764fbd56e08e119060d874ecd7d52994bfb1968af159e12d4943b5bb",
+      "weights_size_mb": 15.8,
+      "expected_metrics": {
+        "sa_1b_iou": 76.0
+      },
+      "recommended_for": [
+        "Promptable segmentation (point or box prompt -> mask)",
+        "Agent-UI flows where the user clicks a point and gets a mask",
+        "Detect-then-segment (object_detect_onnx -> use bbox as SAM prompt)"
+      ],
+      "not_recommended_for": [
+        "Real-time video on CPU (~800 ms per frame at 1024)",
+        "Class-aware semantic segmentation (use a DeepLab-class model -- v0.2)"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "sam2_1_hiera_tiny",
+      "task": "promptable_segmentation",
+      "family": "SAM",
+      "year": 2024,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 1024,
+      "weights_url": "https://github.com/OPTIVIZDATA/optiviz-model-weights/releases/download/v2.0.0-models/sam2_1_hiera_tiny.onnx",
+      "weights_sha256": "63584aef6183aa030df71fcef826fab3a55ab32853c3c075cf3d7cda6d6ca106",
+      "weights_size_mb": 20.2,
+      "expected_metrics": {
+        "sa_v_j_and_f": 75.0
+      },
+      "recommended_for": [
+        "Latest-generation (2024) promptable segmentation under Apache-2.0 -- better mask quality than SAM-1 ViT-B at a third of the encoder size",
+        "Box-prompted cutouts via the native input_boxes path"
+      ],
+      "not_recommended_for": [
+        "Real-time CPU video",
+        "Class-aware semantic segmentation",
+        "Video mask propagation"
+      ],
+      "limitations": [
+        "Single-image promptable segmentation; the SAM-2 video/memory branch (mask propagation across frames) stays out of scope",
+        "Requires sam_layout=sam2_two_part on segment.promptable_segment_onnx (square-resize preprocess + native box prompts; the classic SAM corner-point box trick does not apply)"
+      ],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "sam_vit_b",
+      "task": "promptable_segmentation",
+      "family": "SAM",
+      "year": 2023,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 1024,
+      "weights_url": "https://huggingface.co/Xenova/sam-vit-base/resolve/main/onnx/prompt_encoder_mask_decoder.onnx",
+      "weights_sha256": "f4514391764fbd56e08e119060d874ecd7d52994bfb1968af159e12d4943b5bb",
+      "weights_size_mb": 15.8,
+      "expected_metrics": {
+        "sa_1b_iou": 76.0
+      },
+      "recommended_for": [
+        "Battle-tested promptable segmentation under a permissive licence (the original SAM ViT-B)"
+      ],
+      "not_recommended_for": [
+        "Real-time CPU video",
+        "Class-aware semantic segmentation"
+      ],
+      "limitations": [
+        "Promptable single-image segmentation; for the 2024/2025 SAM-2.1 generation use sam2_1_hiera_tiny (sam_layout=sam2_two_part)"
+      ],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "youtu_reid_baseline",
+      "task": "reid",
+      "family": "ReID",
+      "year": 2021,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 128,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/person_reid_youtureid/person_reid_youtu_2021nov.onnx",
+      "weights_sha256": "0579683334d4b9440221606dcb461656dd0dc64143b18f48faedaced9b4f580d",
+      "weights_size_mb": 101.9,
+      "expected_metrics": {
+        "market1501_rank1": 87.0,
+        "market1501_map": 70.0
+      },
+      "recommended_for": [
+        "Robust multi-person tracking -- re-identify people across occlusions / camera gaps; ReID-augmented tracking (ByteTrack/StrongSORT-style)"
+      ],
+      "not_recommended_for": [
+        "Single-shot person *detection* (use a detector)",
+        "Cross-domain without fine-tuning (ReID is domain-sensitive)"
+      ],
+      "limitations": [
+        "Open-set: produces an appearance embedding, not a track ID -- pair with track.kalman_hungarian (use_reid=true) for re-association after occlusion (it blends the appearance cosine into the assignment cost), or use the embeddings (in ctx.blackboard_json()['reid_embeddings']) directly for matching / clustering",
+        "Expects a 128x256 person crop (a detection box)",
+        "Runs via track.reid_embed_onnx (input 128x256, normalize=imagenet)"
+      ],
+      "compose_with_methods": [
+        "detect.object_detect_onnx",
+        "track.reid_embed_onnx",
+        "track.kalman_hungarian",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "pphumanseg_human_seg",
+      "task": "semantic_segmentation",
+      "family": "PP-HumanSeg",
+      "year": 2022,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 192,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/human_segmentation_pphumanseg/human_segmentation_pphumanseg_2023mar.onnx",
+      "weights_sha256": "552d8a984054e59b5d773d24b9b12022b22046ceb2bbc4c9aaeaceb36a9ddf24",
+      "weights_size_mb": 5.9,
+      "expected_metrics": {
+        "coco_human_miou": 92.0
+      },
+      "recommended_for": [
+        "Person/background segmentation -- virtual backgrounds, person-cutout, presence masks",
+        "A light, license-clean default for segment.semantic_segment_onnx"
+      ],
+      "not_recommended_for": [
+        "Multi-class scene segmentation (it only knows person vs background)",
+        "Separating multiple people (semantic, not instance -- use segment.instance_segment_onnx with a suitable model)"
+      ],
+      "limitations": [],
+      "compose_with_methods": [
+        "preprocess.image_enhance",
+        "segment.semantic_segment_onnx",
+        "postprocess.region_filter",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "ppliteseg_cityscapes",
+      "task": "semantic_segmentation",
+      "family": "PP-LiteSeg",
+      "year": 2022,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 1024,
+      "weights_url": "https://huggingface.co/Xenova/segformer-b0-finetuned-cityscapes-1024-1024/resolve/main/onnx/model.onnx",
+      "weights_sha256": "142427caa45a47d57d5bd23b62c3bfc852fa7df0c6c2291c5ef34f581fa406bf",
+      "weights_size_mb": null,
+      "expected_metrics": {
+        "cityscapes_miou": 77.0
+      },
+      "recommended_for": [
+        "Lightweight real-time street-scene segmentation (Apache-2.0 alternative to pidnet_s_cityscapes)"
+      ],
+      "not_recommended_for": [
+        "Non-driving scenes"
+      ],
+      "limitations": [
+        "Cityscapes label space",
+        "PaddleSeg normalization (x/255 then ImageNet mean/std) -- use normalize=imagenet"
+      ],
+      "compose_with_methods": [
+        "segment.semantic_segment_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "swinir_classical_sr_x4",
+      "task": "super_resolution",
+      "family": "Swin2SR",
+      "year": 2021,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 128,
+      "weights_url": "https://huggingface.co/Xenova/swin2SR-classical-sr-x4-64/resolve/main/onnx/model.onnx",
+      "weights_sha256": "95c8b7c898a6d08c788e5d9e7c7e78cfb2956f2cbbabe78264002f9704554992",
+      "weights_size_mb": null,
+      "expected_metrics": {},
+      "recommended_for": [
+        "High-quality x4 super-resolution when latency isn't critical; also has SwinIR denoise/JPEG-artefact variants"
+      ],
+      "not_recommended_for": [
+        "Real-time",
+        "Low-power edge"
+      ],
+      "limitations": [
+        "Transformer-based -- slower than Real-ESRGAN at similar quality on CPU",
+        "Fixed-scale (x4 here; x2 is a separate model)",
+        "Needs preprocess.image_restore_onnx"
+      ],
+      "compose_with_methods": [
+        "preprocess.image_restore_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "db_text_detection_ic15",
+      "task": "text_detection",
+      "family": "DBNet",
+      "year": 2020,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 736,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/text_detection_ppocr/text_detection_cn_ppocrv3_2023may.onnx",
+      "weights_sha256": "03f550c6b406fda8bf54bd8327815f6c7e2edd98cea02348c93d879254366587",
+      "weights_size_mb": null,
+      "expected_metrics": {
+        "ic15_hmean": 86.0
+      },
+      "recommended_for": [
+        "Locating text regions in natural images / documents / signage / receipts (pre-OCR step)"
+      ],
+      "not_recommended_for": [
+        "Reading the text (this is detection only)",
+        "Curved/dense text -- DBNet++ or a transformer detector does better"
+      ],
+      "limitations": [
+        "Detection only -- emits text-region quads, not the transcript; compose an OCR/text-recognition step (e.g. a CRNN model) after rectifying each quad with preprocess.warp",
+        "Pre-2022 but still the standard lightweight scene-text detector (kept until a clearly-better permissive one lands)",
+        "Needs the detect.text_detect_onnx decode (decode=dbnet)"
+      ],
+      "compose_with_methods": [
+        "preprocess.clahe",
+        "detect.text_detect_onnx",
+        "preprocess.warp",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "ppocrv5_server_det",
+      "task": "text_detection",
+      "family": "PP-OCRv5",
+      "year": 2025,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 960,
+      "weights_url": "https://huggingface.co/monkt/paddleocr-onnx/resolve/main/detection/v5/det.onnx",
+      "weights_sha256": "61824840edf6e74581898930b8091b1b2318f4b2705a2e8a40ad3de7ac480133",
+      "weights_size_mb": 84.0,
+      "expected_metrics": {},
+      "recommended_for": [
+        "Document text detection (printed forms, scanned PDFs, page layout pre-OCR)",
+        "Handwritten / cursive / non-Latin script detection (PP-OCRv5 trained for multilingual + rotated + curved)",
+        "Replacement for db_text_detection_ic15 when scene-only IC15 misses dense document text (the 2026-05-29 QA printed-text-ocr T4 symptom)"
+      ],
+      "not_recommended_for": [
+        "Reading the text (this is detection only -- chain a rec model)",
+        "Real-time CPU video (~250ms/frame; use IC15 or a lighter detector if latency matters more than recall)"
+      ],
+      "limitations": [
+        "Detection only -- emits text-region quads, not the transcript. Chain recognize.text_recognize_onnx after with a PaddleOCR rec model",
+        "Larger than the IC15 export (~88 MB vs ~2 MB) but the accuracy gap on documents / handwriting / dense pages is dramatic",
+        "Dynamic input shape -- pick input_size as a multiple of 32 (e.g. 736 / 960 / 1280) matching the page resolution"
+      ],
+      "compose_with_methods": [
+        "preprocess.clahe",
+        "detect.text_detect_onnx",
+        "preprocess.warp",
+        "recognize.text_recognize_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "crnn_en_opencv_zoo",
+      "task": "text_recognition",
+      "family": "CRNN",
+      "year": 2021,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 0,
+      "weights_url": "https://github.com/opencv/opencv_zoo/raw/main/models/text_recognition_crnn/text_recognition_CRNN_EN_2021sep.onnx",
+      "weights_sha256": "a84b1f6e11a65c2d733cb0cc1f014aae3f99051e3f11447dc282faa678eee544",
+      "weights_size_mb": 32.3,
+      "expected_metrics": {
+        "iiit5k_acc": 0.81
+      },
+      "recommended_for": [
+        "End-to-end OCR fallback when PaddleOCR-en's charset/encoding doesn't match a customer's text (e.g. all-lowercase domain like book scans)",
+        "Extremely lightweight (~33 MB) -- useful on CPU-only edge"
+      ],
+      "not_recommended_for": [
+        "Production OCR with full case + punctuation (PaddleOCR-v4 is strictly better)",
+        "Non-Latin scripts (CRNN-EN is lowercase Latin + digits only; OpenCV Zoo also has CN + CH variants)",
+        "Handwritten text"
+      ],
+      "limitations": [
+        "Latin lowercase + digits ONLY (36 chars: a-z, 0-9); for full ASCII (uppercase + punctuation) use paddleocr_en_v4_rec_mobile",
+        "Printed text only -- NOT handwriting (use TrOCR-base-handwritten when it lands in v1.6.0)",
+        "Grayscale input (1 channel); the method converts BGR -> grayscale automatically",
+        "Older architecture than PaddleOCR-v4 (~12% accuracy delta on IIIT5K); ship as fallback / lightweight alternative"
+      ],
+      "compose_with_methods": [
+        "detect.text_detect_onnx",
+        "preprocess.warp",
+        "recognize.text_recognize_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "paddleocr_en_v4_rec_mobile",
+      "task": "text_recognition",
+      "family": "PaddleOCR",
+      "year": 2024,
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "input_size": 0,
+      "weights_url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.8.0/onnx/PP-OCRv4/rec/en_PP-OCRv4_rec_mobile.onnx",
+      "weights_sha256": "e8770c967605983d1570cdf5352041dfb68fa0c21664f49f47b155abd3e0e318",
+      "weights_size_mb": 7.3,
+      "expected_metrics": {
+        "iiit5k_acc": 0.93
+      },
+      "recommended_for": [
+        "End-to-end OCR after detect.text_detect_onnx (paired with db_text_detection_ic15 or similar)",
+        "Reading printed text from documents, signage, license plates, receipts, scanned forms",
+        "Lightweight (~7.6 MB) -- runs on edge / CPU-only deployments"
+      ],
+      "not_recommended_for": [
+        "Handwritten text -- accuracy will be poor (use TrOCR-base-handwritten in v1.6.0)",
+        "Non-Latin scripts -- use the language-specific PP-OCRv4 rec ONNX with matching charset",
+        "Layout-aware document OCR (table structure, reading order) -- v1.5+ follow-up"
+      ],
+      "limitations": [
+        "English + digits + 12 punctuation marks only (PP-OCRv4 EN dict); for Chinese/Korean/Japanese, use the matching ppocr_<lang>_rec ONNX",
+        "Printed text only -- NOT handwriting (training data is printed); a TrOCR-style autoregressive recognizer ships in v1.6.0",
+        "CTC-greedy decoder (beam-width=1) -- for highest accuracy on degraded text, a beam-search decoder is a v1.5.x follow-up"
+      ],
+      "compose_with_methods": [
+        "detect.text_detect_onnx",
+        "preprocess.warp",
+        "recognize.text_recognize_onnx",
+        "utility.annotate_and_render"
+      ]
+    },
+    {
+      "id": "trocr_base_handwritten",
+      "task": "text_recognition",
+      "family": "TrOCR",
+      "year": 2021,
+      "license": "MIT",
+      "commercial_use": true,
+      "input_size": 384,
+      "weights_url": "https://huggingface.co/Xenova/trocr-base-handwritten/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+      "weights_sha256": "624f81a5e10206b7757b08d1fa821a19b7cbbf3970385a934f3cf0529efdfc43",
+      "weights_size_mb": 238.0,
+      "expected_metrics": {
+        "iam_cer": 0.0
+      },
+      "recommended_for": [
+        "Handwritten text recognition (IAM Handwriting, cursive English forms)",
+        "Cursive script where per-frame CTC decoders struggle with cross-character context",
+        "Customer scenarios from the sister QA battery: printed_text_ocr T3 (handwriting), T4 (signature)"
+      ],
+      "not_recommended_for": [
+        "Printed Latin text -- recognize.text_recognize_onnx (CTC + PaddleOCR-en charset) is faster and accurate enough",
+        "Real-time video at 30 FPS -- autoregressive decode is ~10x CTC per crop",
+        "Per-character bounding boxes (seq2seq drops position info; CTC retains it)"
+      ],
+      "limitations": [
+        "Two-ONNX export: encoder + decoder must come from the SAME TrOCR variant (don't mix base + large)",
+        "vocab.json must match the decoder's training vocab",
+        "Trained on IAM-style handwriting; performance degrades on heavy stylization or non-English"
+      ],
+      "compose_with_methods": [
+        "detect.text_detect_onnx",
+        "preprocess.image_enhance",
+        "utility.annotate_and_render"
+      ]
+    }
+  ]
+}
